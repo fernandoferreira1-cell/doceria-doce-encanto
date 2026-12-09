@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Garante que o site se adapte bem em telas de celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doce Encanto — Controle de Encomendas</title>
+  <!-- Conecta o arquivo de estilos CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO DO SITE -->
+  <header class="cabecalho">
+    <h1>Doce Encanto</h1>
+    <p>Sistema de Encomendas da Doceria</p>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- SEÇÃO 1: FORMULÁRIO (INSERIR E ALTERAR) -->
+    <section class="card" id="card-formulario">
+      <h2 id="titulo-formulario">Nova Encomenda</h2>
+
+      <!-- Área onde o JavaScript mostra avisos de sucesso ou erro -->
+      <div id="mensagem" class="mensagem oculto"></div>
+
+      <form id="form-pedido">
+        <!--
+          CAMPO OCULTO (hidden):
+          - Se estiver VAZIO: o JavaScript entende que é um NOVO pedido (INSERIR).
+          - Se tiver um NÚMERO (ID): o JavaScript entende que estamos editando (ALTERAR).
+        -->
+        <input type="hidden" id="pedido-id">
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="cliente">Nome do Cliente *</label>
+            <input type="text" id="cliente" placeholder="Ex: Maria Silva" required>
+          </div>
+
+          <div class="campo">
+            <label for="doce">Doce Escolhido *</label>
+            <select id="doce" required>
+              <option value="">Selecione um doce...</option>
+              <option value="Brigadeiro Gourmet (caixa c/ 12)">Brigadeiro Gourmet (caixa c/ 12)</option>
+              <option value="Bolo de Cenoura com Chocolate">Bolo de Cenoura com Chocolate</option>
+              <option value="Torta de Limão">Torta de Limão</option>
+              <option value="Brownie Recheado">Brownie Recheado</option>
+              <option value="Beijinho de Coco (caixa c/ 12)">Beijinho de Coco (caixa c/ 12)</option>
+              <option value="Pudim de Leite Condensado">Pudim de Leite Condensado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="quantidade">Quantidade *</label>
+            <input type="number" id="quantidade" min="1" value="1" required>
+          </div>
+
+          <div class="campo">
+            <label for="status">Status do Pedido</label>
+            <select id="status">
+              <option value="Pendente">Pendente</option>
+              <option value="Em preparo">Em preparo</option>
+              <option value="Pronto">Pronto</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacao">Observação (opcional)</label>
+          <input type="text" id="observacao" placeholder="Ex: Sem granulado, embalagem para presente...">
+        </div>
+
+        <!-- Botões de ação do formulário -->
+        <div class="acoes-form">
+          <button type="submit" id="btn-salvar" class="btn btn-primario">
+            Salvar Encomenda
+          </button>
+
+          <!-- O botão de cancelar só aparece quando clicamos em "Editar" algum pedido -->
+          <button type="button" id="btn-cancelar" class="btn btn-secundario oculto">
+            Cancelar Edição
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SEÇÃO 2: LISTA DE ENCOMENDAS SALVAS NO BANCO -->
+    <section class="card">
+      <div class="topo-lista">
+        <h2>Encomendas Cadastradas</h2>
+        <button type="button" id="btn-atualizar" class="btn btn-secundario">
+          Atualizar Lista
+        </button>
+      </div>
+
+      <!-- Div com rolagem horizontal para a tabela não quebrar no celular -->
+      <div class="tabela-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente</th>
+              <th>Doce</th>
+              <th>Qtd.</th>
+              <th>Observação</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <!-- O JavaScript vai preencher as linhas (<tr>) aqui dentro -->
+          <tbody id="lista-pedidos">
+            <tr>
+              <td colspan="7" class="texto-centro">Carregando encomendas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Doce Encanto &copy; 2026 — Projeto Web (HTML, CSS, JS, PHP + Supabase)</p>
+  </footer>
+
+  <!-- Conecta o arquivo JavaScript no final do body para garantir que o HTML já foi carregado -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* Reset básico: remove margens padrão do navegador e facilita o cálculo de tamanhos */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Configuração geral da página */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff6f2; /* Fundo creme suave */
+  color: #4a2c2a;            /* Texto cor de chocolate escuro */
+  line-height: 1.5;
+}
+
+/* Cabeçalho com identidade visual de doceria */
+.cabecalho {
+  background-color: #6b342e; /* Marrom chocolate */
+  color: #ffffff;
+  text-align: center;
+  padding: 28px 16px;
+  border-bottom: 5px solid #e06c88; /* Detalhe rosa morango */
+}
+
+.cabecalho h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.cabecalho p {
+  color: #f8dce2;
+  font-size: 1rem;
+}
+
+/* Centraliza o conteúdo na tela com largura máxima confortável */
+.container {
+  max-width: 960px;
+  margin: 28px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cartões brancos que envolvem o formulário e a tabela */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(107, 52, 46, 0.08);
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+/* Destaque visual quando o usuário está ALTERANDO um pedido */
+.card.modo-edicao {
+  border-color: #e06c88;
+  background-color: #fffbfc;
+}
+
+.card h2 {
+  color: #6b342e;
+  margin-bottom: 16px;
+  font-size: 1.35rem;
+}
+
+/* Coloca dois campos lado a lado em telas maiores */
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Estrutura de cada campo do formulário */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.campo input,
+.campo select {
+  padding: 10px 12px;
+  border: 1px solid #d9c2bc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #4a2c2a;
+  background-color: #ffffff;
+}
+
+/* Borda destacada quando o usuário clica dentro de um campo */
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #e06c88;
+  box-shadow: 0 0 0 3px rgba(224, 108, 136, 0.18);
+}
+
+/* Botões */
+.acoes-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primario {
+  background-color: #d85a7f;
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: #bc4568;
+}
+
+.btn-secundario {
+  background-color: #f3e5e1;
+  color: #6b342e;
+}
+
+.btn-secundario:hover {
+  background-color: #e6d1cb;
+}
+
+.btn-editar {
+  background-color: #6b342e;
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.btn-editar:hover {
+  background-color: #522621;
+}
+
+/* Caixas de mensagem (sucesso ou erro) */
+.mensagem {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.mensagem.sucesso {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.mensagem.erro {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* Classe utilitária para esconder elementos */
+.oculto {
+  display: none;
+}
+
+/* Cabeçalho da seção da tabela */
+.topo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.topo-lista h2 {
+  margin-bottom: 0;
+}
+
+/* Tabela de encomendas */
+.tabela-wrapper {
+  overflow-x: auto; /* Permite rolar para o lado no celular */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #f0e2de;
+}
+
+th {
+  background-color: #fdf1ed;
+  color: #6b342e;
+  font-weight: 700;
+}
+
+tbody tr:hover {
+  background-color: #fff9f7;
+}
+
+.texto-centro {
+  text-align: center;
+  color: #8c6d69;
+  padding: 20px;
+}
+
+/* Etiquetas coloridas para o Status */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-pendente {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.badge-preparo {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.badge-pronto {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+/* Rodapé */
+.rodape {
+  text-align: center;
+  padding: 20px;
+  color: #8c6d69;
+  font-size: 0.85rem;
+}
+
+/* Responsividade: em telas menores que 640px, os campos ficam um abaixo do outro */
+@media (max-width: 640px) {
+  .linha-dupla {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
