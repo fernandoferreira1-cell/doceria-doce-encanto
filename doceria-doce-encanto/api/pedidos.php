@@ -1,5 +1,5 @@
 <?php
-// Impede que avisos do PHP sejam impressos em HTML (<br /> <b>...) e quebrem o JSON
+// Impede que avisos do PHP sejam impressos em HTML e quebrem o JSON
 ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_DEPRECATED);
 
@@ -10,8 +10,11 @@ header('Content-Type: application/json; charset=utf-8');
 $supabaseUrl = getenv('SUPABASE_URL') ?: ($_ENV['SUPABASE_URL'] ?? '');
 $supabaseKey = getenv('SUPABASE_KEY') ?: ($_ENV['SUPABASE_KEY'] ?? '');
 
-// Remove uma eventual barra "/" no final da URL para evitar erros de endereço
+// Limpa espaços, barras extras e um eventual "/rest/v1" no final da URL
+$supabaseUrl = trim($supabaseUrl);
+$supabaseUrl = preg_replace('#/rest/v1/?$#', '', $supabaseUrl);
 $supabaseUrl = rtrim($supabaseUrl, '/');
+$supabaseKey = trim($supabaseKey);
 
 // Verifica se as variáveis foram configuradas corretamente
 if (!$supabaseUrl || !$supabaseKey) {
@@ -29,36 +32,29 @@ $endpointBase = $supabaseUrl . '/rest/v1/pedidos';
  * Função auxiliar que faz a comunicação HTTP entre o nosso PHP e o Supabase usando cURL.
  */
 function chamarSupabase($url, $metodo, $chave, $dados = null) {
-    // Inicia uma requisição cURL
     $ch = curl_init($url);
 
-    // Cabeçalhos obrigatórios para o Supabase aceitar a requisição
     $headers = [
         'apikey: ' . $chave,
         'Content-Type: application/json',
-        'Prefer: return=representation' // Pede para o Supabase devolver o registro salvo/alterado
+        'Prefer: return=representation'
     ];
 
-    // Compatibilidade com chaves antigas (JWT) e novas (sb_secret_ / sb_publishable_)
     if (strpos($chave, 'sb_') !== 0) {
         $headers[] = 'Authorization: Bearer ' . $chave;
     }
 
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);  // Retorna a resposta como texto
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $metodo); // Define o método (GET, POST ou PATCH)
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);   // Anexa os cabeçalhos
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $metodo);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
-    // Se houver dados (caso de Inserir ou Alterar), converte o array PHP para JSON
     if ($dados !== null) {
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($dados));
     }
 
-    // Executa a requisição e captura a resposta e o código HTTP
     $resposta = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $erroCurl = curl_error($ch);
-
-    // Nota: no PHP 8.5 não usamos curl_close($ch), pois o PHP encerra o recurso automaticamente
 
     if ($erroCurl) {
         return ['status' => 500, 'corpo' => json_encode(['erro' => 'Erro de conexão: ' . $erroCurl])];
@@ -67,7 +63,6 @@ function chamarSupabase($url, $metodo, $chave, $dados = null) {
     return ['status' => $httpCode, 'corpo' => $resposta];
 }
 
-// Descobre qual operação o JavaScript pediu (GET, POST ou PATCH)
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 // =========================================================================
@@ -81,7 +76,6 @@ if ($metodo === 'GET') {
     exit;
 }
 
-// Lê os dados JSON enviados pelo JavaScript no corpo da requisição (para POST e PATCH)
 $dadosRecebidos = json_decode(file_get_contents('php://input'), true);
 
 // =========================================================================
